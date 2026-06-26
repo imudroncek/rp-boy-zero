@@ -1,17 +1,18 @@
 from machine import Pin, I2C, RTC
-from ssd1306 import SSD1306_I2C
+from lib.sh1107 import SH1107_I2C
 import time
-from ScreensHelper import ScreensHelper
-from CountScreen import CountScreen
-from MainScreen import MainScreen
-from InvaderScreen import InvaderScreen
-from PauseScreen import PauseScreen
+from core.ScreensHelper import ScreensHelper
+from core.CountScreen import CountScreen
+from core.MainScreen import MainScreen
+from core.InvaderScreen import InvaderScreen
+from core.PauseScreen import PauseScreen
 from ButtonInput import ButtonInput
 from SoundOutput import SoundOutput
-from Menu import Menu, MenuItem
+from core.Menu import Menu, MenuItem
 import asyncio
 
-TARGET_FPS = 30
+TARGET_FPS = 15
+#TARGET_FPS = 30
 FRAME_TARGET_MS = 1000 / TARGET_FPS
 
 def callback():
@@ -20,11 +21,11 @@ def callback():
 async def main():
     rtc = RTC()
     rtc.datetime((2025, 1, 28, 0, 0, 0, 0, 0))
-    # i2cDisplay = I2C(0, sda=Pin(0), scl=Pin(1) ,freq=400000)
-    i2cDisplay = I2C(0, sda=Pin(0), scl=Pin(1) ,freq=2000000)
+    i2cDisplay = I2C(0, sda=Pin(0), scl=Pin(1) ,freq=400000)
+    #i2cDisplay = I2C(0, sda=Pin(0), scl=Pin(1) ,freq=2000000)
     width = 128 #128, 64, 64
-    height = 64 #64, 48, 32
-    display = SSD1306_I2C(width, height, i2cDisplay)
+    height = 128 #64, 48, 32
+    display = SH1107_I2C(width, height, i2cDisplay, rotate=270, address=0x3c)
     piezo = SoundOutput()
     #piezo.play(523, 0.5)
   
