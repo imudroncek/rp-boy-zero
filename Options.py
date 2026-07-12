@@ -12,7 +12,7 @@ class Options:
         self.startup_beep = False
 
         self.options_menu = Menu([
-            OptionsMenuItem("Beep on start", False, lambda: setattr(self, 'startup_beep', not self.startup_beep)),
+            OptionsMenuItem("Beep on start", False, lambda: setattr(self, 'startup_beep', not self.startup_beep), lambda: self.startup_beep),
             OptionsMenuItem("Save & Exit", True, lambda: self.save())
         ])
 
@@ -63,7 +63,14 @@ class Options:
 
 class OptionsMenuItem(MenuItem):
 
-    def __init__(self, name, closable, handler):
+    def __init__(self, name, closable, handler, state_getter = None):
         super().__init__(name, None, None)
         self.closable = closable
         self.handler = handler
+        self.state_getter = state_getter
+
+    def get_state(self):
+        if self.state_getter == None:
+            return None
+
+        return self.state_getter()
